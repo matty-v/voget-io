@@ -13,7 +13,7 @@ const { minimatch } = estreeRequire('minimatch');
 // CommonJS dependency that the parser loads, including its dot:true option.
 test('the TypeScript parser resolves patched minimatch with compatible path matching', () => {
   const version = JSON.parse(readFileSync(estreeRequire.resolve('minimatch/package.json'), 'utf8')).version;
-  assert.equal(version, '11.0.4');
+  assert.equal(version, '11.0.10');
   for (const [path, pattern, expected] of [
     ['config.ts', '*.ts', true],
     ['.config.ts', '*.ts', true],
