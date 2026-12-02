@@ -43,7 +43,7 @@ The TypeScript parser alone uses an exact minimatch 11.0.10 override to address 
 ## Testing
 
 - **Unit tests** (Vitest, jsdom, Testing Library): colocated as `*.test.tsx` next to components; global setup in `src/test/setup.ts`. `globals: true` so `describe/it/expect` need no import.
-- **E2E tests** (Playwright): in `e2e/`. Config runs chromium/firefox/webkit locally and auto-starts `npm run dev`.
+- **E2E tests** (Playwright): in `e2e/`. Config runs chromium/firefox/webkit locally and auto-starts `npm run dev`. The Chromium CI job uses Ubuntu 24.04 because the locked Playwright browser installer does not support Ubuntu 26.04.
 
 ## Deployment
 
