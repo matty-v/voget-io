@@ -54,3 +54,30 @@ The TypeScript parser alone uses an exact minimatch 11.0.10 override to address 
 ## Conventions
 
 - `react-refresh/only-export-components` is enforced by ESLint. A file that exports React components should not also export non-component values, or the lint fails — see `button.tsx`, where `buttonVariants` is exported with an inline `// eslint-disable-next-line` (the established escape hatch when a variants object must be shared).
+
+## Security verification recovery
+
+A successful Actions job does not prove that GitHub accepted its CodeQL results.
+Check the stored analyses for the exact default-branch commit and both configured
+categories (`/language:actions` and `/language:javascript-typescript`); an ingestion
+error or processing timeout remains incomplete verification. Check Dependabot
+separately against the current lockfile and GitHub dependency graph/SBOM. Never
+manually dismiss an alert merely because its package appears patched.
+
+When results appear stale, check https://www.githubstatus.com/ before changing
+repository settings. During the December 2, 2026 incident, GitHub reported lost
+push/PR triggering events that could require repeating the original action:
+https://www.githubstatus.com/incidents/121bhnw0ptrb. This is a possible explanation
+for delayed verification, not proof that every error has that cause.
+
+If GitHub rejects a dynamic CodeQL rerun as non-retryable, stop repeated API
+requests. Re-saving an unchanged default setup may return its historical setup
+run; check the returned commit and creation time rather than treating HTTP202
+as a fresh scan. Preserve scan coverage and existing alert history.
+
+For an approved recovery change, this instructions-only file can carry a fresh
+reviewed main push without triggering Hosting or Cloud Run: deploy.yml ignores
+CLAUDE.md-only pushes. Review the actual changed paths before relying on that
+filter, and verify new stored analyses and alert state afterward. A new event is
+not a guarantee of successful ingestion or Dependabot reconciliation. Preserve
+request/run IDs and sanitized diagnostics for GitHub Support if it still fails.
