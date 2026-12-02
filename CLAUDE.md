@@ -38,7 +38,7 @@ There is no combined "typecheck" script — `npm run build` typechecks via `tsc 
 
 ## Dependency overrides
 
-The TypeScript parser alone uses an exact minimatch 11.0.4 override to address GHSA-g3hv-75wg-m249. This crosses typescript-estree's declared major range; remove it once the supported parent adopts patched minimatch. `npm run test:dependency-compat` verifies its actual CommonJS resolution, normal path matching, and the real parser project-service allowlist before the normal CI gates. Legacy minimatch 3 consumers are unchanged.
+The TypeScript parser alone uses an exact minimatch 11.0.10 override to address GHSA-g3hv-75wg-m249. This crosses typescript-estree's declared major range; remove it once the supported parent adopts patched minimatch. `npm run test:dependency-compat` verifies its actual CommonJS resolution, normal path matching, and the real parser project-service allowlist before the normal CI gates. Legacy minimatch 3 consumers are unchanged.
 
 ## Testing
 
